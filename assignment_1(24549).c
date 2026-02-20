@@ -14,23 +14,23 @@ int main() {
     }
     p1 = fork();
     if (p1 == 0) {
-        int sum = 0;
+        int s = 0;
         for (int i = 0; i < 15; i++) {
             if (arr[i] % 2 == 0)
-                sum += arr[i];
+                s =s+ arr[i];
         }
-        exit(sum);
+        exit(s);
     }
     waitpid(p1, &status, 0);
     final_sum_p1 = WEXITSTATUS(status);
     p2 = fork();
     if (p2 == 0) {
-        int sum = 0;
+        int s = 0;
         for (int i = 15; i < 30; i++) {
             if (arr[i] % 2 == 0)
-                sum += arr[i];
+                s= s+arr[i];
         }
-        exit(sum);
+        exit(s);
     }
     waitpid(p2, &status, 0);
     final_sum_p2 = WEXITSTATUS(status);
